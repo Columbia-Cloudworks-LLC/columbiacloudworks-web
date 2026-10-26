@@ -8,7 +8,6 @@ import {
   absoluteUrl,
   brandAssets,
   createMetadataIcon,
-  createMetadataImage,
   siteConfig,
 } from "@/lib/site";
 
@@ -46,13 +45,11 @@ export const metadata: Metadata = {
     description: siteConfig.homeDescription,
     siteName: siteConfig.brandName,
     locale: "en_US",
-    images: [createMetadataImage(brandAssets.columbiaCloudworks.socialCard)],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.defaultTitle,
     description: siteConfig.homeDescription,
-    images: [createMetadataImage(brandAssets.columbiaCloudworks.socialCard)],
   },
 };
 

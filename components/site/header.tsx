@@ -14,8 +14,8 @@ const navLinks = [
     label: "About",
   },
   {
-    href: "/#company",
-    label: "Company",
+    href: "/#contact",
+    label: "Contact",
   },
 ] as const;
 

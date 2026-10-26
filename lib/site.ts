@@ -15,10 +15,12 @@ type BrandAssetRegistry = Readonly<{
     footerIcon: BrandAsset;
     metadataIcon: BrandAsset;
     metadataAppleIcon: BrandAsset;
-    socialCard: BrandAsset;
   };
   equipQr: {
     heroLockupOnDark: BrandAsset;
+  };
+  founder: {
+    headshot: BrandAsset;
   };
 }>;
 
@@ -43,13 +45,6 @@ const columbiaCloudworksHeaderLogo = createBrandAsset(
   "Columbia Cloudworks logo",
 );
 
-const columbiaCloudworksSocialCard = createBrandAsset(
-  "/brand/logos/Columbia-Cloudworks-Logo-Large.png",
-  3005,
-  3005,
-  "Columbia Cloudworks logo",
-);
-
 const columbiaCloudworksMetadataIcon = createBrandAsset(
   "/brand/icons/Columbia-Cloudworks-Icon-Medium.png",
   500,
@@ -68,7 +63,6 @@ export const brandAssets = {
     ),
     metadataIcon: columbiaCloudworksMetadataIcon,
     metadataAppleIcon: columbiaCloudworksMetadataIcon,
-    socialCard: columbiaCloudworksSocialCard,
   },
   equipQr: {
     heroLockupOnDark: createBrandAsset(
@@ -76,6 +70,14 @@ export const brandAssets = {
       3965,
       2792,
       "EquipQR logo",
+    ),
+  },
+  founder: {
+    headshot: createBrandAsset(
+      "/brand/founder/nicholas-king.jpg",
+      2048,
+      2048,
+      "Portrait of Nicholas King",
     ),
   },
 } satisfies BrandAssetRegistry;
@@ -92,11 +94,21 @@ export const siteConfig = {
   productPrivacyUrl: "https://equipqr.app/privacy-policy",
   githubRepoUrl: "https://github.com/Columbia-Cloudworks-LLC/EquipQR",
   githubOrgUrl: "https://github.com/Columbia-Cloudworks-LLC",
+  changelogUrl:
+    "https://github.com/Columbia-Cloudworks-LLC/EquipQR/blob/main/CHANGELOG.md",
+  statusUrl: "https://status.equipqr.app",
+  bookingUrl: "[FILL: 15-minute booking link]",
   podcastUrl: "https://thecabcall.com",
-  tagline: "Small shop. Big data.",
+  founder: {
+    name: "Nicholas King",
+    shortName: "Nick",
+    linkedinUrl: "https://www.linkedin.com/in/nicholas-king-ccw/",
+    yearsOfExperience: "15+",
+  },
+  tagline: "Work orders that don't get lost. Invoices that don't get retyped.",
   identitySentence:
-    "Columbia Cloudworks is a one-person product studio that builds EquipQR, work-order software for heavy equipment repair, rental, and service shops.",
-  homeTitle: "Columbia Cloudworks · Product studio behind EquipQR",
+    "Columbia Cloudworks is a one-person software company that builds EquipQR, work-order software for heavy equipment repair, rental, and service shops.",
+  homeTitle: "Columbia Cloudworks · The company behind EquipQR",
   defaultTitle: "Columbia Cloudworks · EquipQR",
   homeDescription:
     "One-person studio in Monmouth, Illinois building EquipQR, QR-first work-order software for heavy equipment repair, rental, and service shops.",
@@ -104,15 +116,6 @@ export const siteConfig = {
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.siteUrl).toString();
-}
-
-export function createMetadataImage(asset: BrandAsset) {
-  return {
-    url: absoluteUrl(asset.path),
-    width: asset.width,
-    height: asset.height,
-    alt: asset.alt,
-  };
 }
 
 export function createMetadataIcon(asset: BrandAsset) {
@@ -149,13 +152,11 @@ export function createPageMetadata({
       description,
       siteName: siteConfig.brandName,
       locale: "en_US",
-      images: [createMetadataImage(brandAssets.columbiaCloudworks.socialCard)],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [createMetadataImage(brandAssets.columbiaCloudworks.socialCard)],
     },
   };
 }
@@ -175,8 +176,10 @@ export function getOrganizationJsonLd() {
     },
     founder: {
       "@type": "Person",
-      name: "Nicholas King",
+      name: siteConfig.founder.name,
+      jobTitle: "Founder",
       email: siteConfig.email,
+      sameAs: [siteConfig.founder.linkedinUrl],
     },
     sameAs: [siteConfig.productUrl, siteConfig.githubOrgUrl],
     makesOffer: {
