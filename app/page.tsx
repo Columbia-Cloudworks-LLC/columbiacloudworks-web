@@ -129,14 +129,12 @@ export default function Home() {
                 >
                   Open EquipQR
                 </Link>
-                <Link
-                  href={siteConfig.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <a
+                  href={siteConfig.walkthroughEmailUrl}
                   className={buttonVariants({ size: "lg", variant: "outline" })}
                 >
-                  Book a 15-minute walkthrough
-                </Link>
+                  Email for a walkthrough
+                </a>
                 <Link
                   href="#founder"
                   className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
@@ -372,10 +370,10 @@ export default function Home() {
             <div className="max-w-3xl">
               <p className="section-eyebrow">Contact</p>
               <h2 className="section-title mt-4">
-                Want a walkthrough? Book 15 minutes.
+                Want a 15-minute walkthrough?
               </h2>
               <p className="text-muted-foreground mt-6 text-base leading-7 sm:text-lg">
-                See EquipQR running and ask whatever you want. Prefer email?{" "}
+                Email me to find a time to see EquipQR in action.{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="text-foreground decoration-border hover:text-primary underline transition-colors"
@@ -384,14 +382,12 @@ export default function Home() {
                 </a>
               </p>
               <div className="mt-8">
-                <Link
-                  href={siteConfig.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <a
+                  href={siteConfig.walkthroughEmailUrl}
                   className={buttonVariants({ size: "lg" })}
                 >
-                  Book 15 minutes
-                </Link>
+                  Email for a walkthrough
+                </a>
               </div>
             </div>
           </div>

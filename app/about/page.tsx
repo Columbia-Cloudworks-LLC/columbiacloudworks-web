@@ -96,14 +96,12 @@ export default function AboutPage() {
             <Link href={siteConfig.productUrl} className={buttonVariants()}>
               Open EquipQR
             </Link>
-            <Link
-              href={siteConfig.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <a
+              href={siteConfig.walkthroughEmailUrl}
               className={buttonVariants({ variant: "outline" })}
             >
-              Book a 15-minute walkthrough
-            </Link>
+              Email for a walkthrough
+            </a>
           </div>
         </div>
       </section>
