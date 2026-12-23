@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
+import { projects } from "./lib/projects";
+
 const nextConfig: NextConfig = {
   agentRules: false,
+  async rewrites() {
+    return projects.flatMap(({ path, origin, routes }) =>
+      routes.map(([suffix, target]) => ({
+        source: path + suffix,
+        destination: origin + target,
+      })),
+    );
+  },
   async headers() {
     return [
       {

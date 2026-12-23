@@ -2,7 +2,16 @@ import type { MetadataRoute } from "next";
 
 import { absoluteUrl } from "@/lib/site";
 
-const routes = ["/", "/about", "/privacy", "/terms"] as const;
+import { projects } from "@/lib/projects";
+
+const routes = [
+  "/",
+  "/about",
+  "/privacy",
+  "/terms",
+  "/projects",
+  ...projects.map(({ path }) => path),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

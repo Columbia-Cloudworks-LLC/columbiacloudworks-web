@@ -12,6 +12,7 @@ type FooterLink = {
 
 const internalLinks = [
   { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ] as const;
