@@ -82,3 +82,11 @@ No CMS, database, auth, or analytics vendor is required for the initial launch.
 - This site is for heavy equipment repair, rental, and service shops.
 - Product signup and deeper product details live on [equipqr.app](https://equipqr.app).
 - Product docs live on [equipqr.info](https://equipqr.info).
+
+## Automated site checks
+
+Run `npm ci` and `npm run verify` with Node 24 and network access. Vercel runs this verification before a build can be deployed. GitHub Actions also checks branch pushes, fork pull requests, manual runs and the default branch every Monday. Check the Site checks logs for affected pages and URLs.
+
+The full npm audit includes development dependencies and fails on any reported severity or audit failure. The checker inspects prerendered Next.js pages and static assets. It checks placeholder patterns, navigation, fragments, image and script paths, and public HTTPS destinations. Confirmed failures such as 404, 410, bad TLS and DNS failures stop the build. Authentication challenges, rate limits, timeouts and temporary server errors produce warnings. A successful HTTP response cannot verify page meaning or third-party functionality. Review warnings manually.
+
+Keep the lockfile committed. Use the normal Git deployment flow so the build checks run.

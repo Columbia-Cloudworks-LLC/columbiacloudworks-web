@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npm run verify",
+  "installCommand": "npm ci --no-audit"
+}
