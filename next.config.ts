@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/projects/dammerung/:path*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
     ];
   },
 };
