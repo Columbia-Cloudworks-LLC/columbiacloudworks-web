@@ -147,15 +147,6 @@ export default function AboutPage() {
               ))}
             </ul>
 
-            <p className="text-muted-foreground mt-10 text-base leading-7">
-              [FILL: Nick&apos;s role on Change Advisory Board] on{" "}
-              <Link href={siteConfig.podcastUrl} className={textLink}>
-                Change Advisory Board
-              </Link>
-              , a podcast about [FILL: topic]. [FILL: one sentence on why it
-              matters to a shop owner, or delete this paragraph.]
-            </p>
-
             <p className="text-muted-foreground mt-6 text-base leading-7">
               <Link
                 href={siteConfig.founder.linkedinUrl}

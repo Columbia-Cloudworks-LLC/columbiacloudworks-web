@@ -100,7 +100,6 @@ export const siteConfig = {
   get walkthroughEmailUrl() {
     return `mailto:${this.email}?subject=15-minute%20EquipQR%20walkthrough%20request`;
   },
-  podcastUrl: "https://thecabcall.com",
   founder: {
     name: "Nicholas King",
     shortName: "Nick",

@@ -5,9 +5,7 @@ import {
   CheckCircle2,
   Code,
   DatabaseZap,
-  Download,
   FileScan,
-  LifeBuoy,
   QrCode,
   ShieldCheck,
   Wrench,
@@ -82,21 +80,10 @@ const continuity = [
     linkLabel: "View the source",
   },
   {
-    icon: Download,
-    title: "Your data exports.",
-    description: "Export your records any time as [FILL: export formats].",
-  },
-  {
     icon: ShieldCheck,
     title: "The records are yours.",
     description:
       "Shop records belong to the shop. Columbia Cloudworks will not hold shop data hostage.",
-  },
-  {
-    icon: LifeBuoy,
-    title: "If the company shuts down.",
-    description:
-      "[FILL: shutdown commitment, e.g., notice period, export window, what happens to the source code]",
   },
 ] as const;
 
@@ -253,68 +240,30 @@ export default function Home() {
         <section className="border-border border-b">
           <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <header className="max-w-3xl">
-              <p className="section-eyebrow">Proof</p>
+              <p className="section-eyebrow">EquipQR</p>
               <h2 className="section-title mt-4">
-                Used in a real shop. Run in public.
+                Releases and service status
               </h2>
             </header>
-
-            <div className="mt-10 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">3-A Equipment</CardTitle>
-                  <CardDescription className="text-sm leading-6">
-                    Uses EquipQR for heavy equipment repair.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <blockquote className="border-primary text-foreground border-l-2 pl-4 text-base leading-7">
-                    &ldquo;[FILL: quote from 3-A Equipment]&rdquo;
-                    <footer className="text-muted-foreground mt-2 text-sm">
-                      [FILL: name], [FILL: role], 3-A Equipment
-                    </footer>
-                  </blockquote>
-                  <p className="text-foreground text-base font-medium">
-                    [FILL: before/after metric]
-                  </p>
-                  <p className="text-muted-foreground text-sm leading-6">
-                    [FILL: one-sentence disclosure of any personal or family
-                    connection to 3-A Equipment, or delete this line]
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Runs in public</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-muted-foreground text-sm leading-6">
-                    Every EquipQR release is logged, version by version, in a
-                    public changelog. Uptime is posted on a public status page.
-                  </p>
-                  <div className="flex flex-wrap gap-6">
-                    <Link
-                      href={siteConfig.changelogUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
-                    >
-                      Changelog
-                      <ArrowUpRight className="size-4" />
-                    </Link>
-                    <Link
-                      href={siteConfig.statusUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
-                    >
-                      Status
-                      <ArrowUpRight className="size-4" />
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
+            <div className="mt-6 flex flex-wrap gap-6">
+              <Link
+                href={siteConfig.changelogUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
+              >
+                Changelog
+                <ArrowUpRight className="size-4" />
+              </Link>
+              <Link
+                href={siteConfig.statusUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary inline-flex items-center gap-2 text-sm font-medium transition-colors"
+              >
+                Status
+                <ArrowUpRight className="size-4" />
+              </Link>
             </div>
           </div>
         </section>
@@ -322,14 +271,8 @@ export default function Home() {
         <section className="border-border border-b">
           <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <header className="max-w-3xl">
-              <p className="section-eyebrow">The obvious question</p>
-              <h2 className="section-title mt-4">
-                What if it&apos;s just one guy?
-              </h2>
-              <p className="text-muted-foreground mt-6 text-base leading-7 sm:text-lg">
-                Fair question. Here is what your shop keeps no matter what
-                happens to Columbia Cloudworks.
-              </p>
+              <p className="section-eyebrow">Shop data</p>
+              <h2 className="section-title mt-4">Who owns your records?</h2>
             </header>
 
             <div className="mt-10 grid gap-4 md:grid-cols-2">
