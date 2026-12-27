@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { PageSpeed } from "@/components/site/page-speed";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import {
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {children}
           <SiteFooter />
         </div>
+        {process.env.VERCEL_ENV === "production" && <PageSpeed />}
       </body>
     </html>
   );

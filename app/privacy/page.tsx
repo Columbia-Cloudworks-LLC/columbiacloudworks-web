@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SpeedPreference } from "@/components/site/page-speed";
 import { createPageMetadata, siteConfig } from "@/lib/site";
 
 export const metadata = createPageMetadata({
@@ -32,11 +33,23 @@ export default function PrivacyPage() {
                 Data collection
               </h2>
               <p>
-                For v1, Columbia Cloudworks collects nothing beyond what the
-                host, Vercel, logs to serve the site securely. If analytics are
-                added later, this page will name the tool and explain how to opt
-                out.
+                Vercel hosts this site and logs requests for security. We use{" "}
+                <a
+                  className="underline"
+                  href="https://vercel.com/docs/speed-insights/privacy-policy"
+                >
+                  Vercel Speed Insights
+                </a>{" "}
+                to measure page loading and responsiveness on our marketing
+                pages. Reports include timing, page path, browser and device
+                information. We exclude query strings, fragments and embedded
+                project pages.
               </p>
+              <p>
+                You can turn off future performance reports below. We store your
+                opt-out in this browser. Clearing site data resets the choice.
+              </p>
+              <SpeedPreference />
             </section>
 
             <section className="space-y-3">
